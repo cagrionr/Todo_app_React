@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ToDoObject } from "../interfaces/ToDoObject";
-import { ToDoCard } from "../components/ToDoCard";
+import { ToDoObject } from "../Interfaces/ToDoObject.js";
+import { ToDoCard } from "../Components/ToDoCard.jsx";
 
 function Home() {
   const [todos, setTodos] = useState([]);
@@ -45,6 +45,15 @@ function Home() {
   const deleteTodo = (id) => {
     setTodos(todos.filter((todo) => todo.id !== id));
   };
+  const toggleComplete = (id) => {
+    setTodos(todos.map((todo) => {
+        if (todo.id === id) {
+            todo.toggleComplete();
+            return Object.assign(Object.create(Object.getPrototypeOf(todo)), todo);
+        }
+        return todo;
+    }));
+};
 
   const editTodo = (todo) => {
     setName(todo.name);

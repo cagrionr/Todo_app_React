@@ -30,8 +30,8 @@ getTimeAgo(){
     }
 
 }
-onClick(){
-    return null
+toggleComplete(){
+    this.isCompleted = !this.isCompleted;
 }
 
 }
